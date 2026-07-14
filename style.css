@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Top UI bar — coins on the left, action buttons on the right */
+#ui-container {
+    position: absolute;
+    top: 20px;
+    width: 360px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    z-index: 10;
+}
+
+#coin-display {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #333;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+#action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+#spawn-btn,
+#serve-btn {
+    border: none;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+#spawn-btn {
+    background: #ff9ff3;
+}
+
+#serve-btn {
+    background: #a29bfe;
+}
+
+#spawn-btn:active,
+#serve-btn:active {
+    transform: scale(0.95);
+}
+
+#serve-btn:disabled {
+    background: #b2bec3;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Game canvas */
+canvas {
+    background-color: #ecf0f1;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+}
+
+/* Bottom navigation */
+#bottom-nav {
+    position: absolute;
+    bottom: 20px;
+    width: 340px;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 5px;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: #7f8c8d;
+    padding: 10px;
+    min-height: 44px;
+    border-radius: 15px;
+    cursor: pointer;
+    flex: 1;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-btn.active {
+    background: #feca57;
+    color: #fff;
+}
